@@ -63,13 +63,20 @@ public class ShellExecutor {
 
             int exitCode = process.waitFor();
             System.out.println("\n命令执行完毕，退出码: " + exitCode);
+            System.exit(exitCode); // 设置Java程序的退出码与shell脚本一致
 
         } catch (IOException e) {
             System.err.println("读取或执行shell文件时发生错误: " + e.getMessage());
             e.printStackTrace();
+            System.exit(1); // 发生IO错误时，以非零退出码退出
         } catch (InterruptedException e) {
             System.err.println("命令执行被中断: " + e.getMessage());
             e.printStackTrace();
+            System.exit(1); // 命令被中断时，以非零退出码退出
+        } catch (Exception e) {
+            System.err.println("发生未知错误: " + e.getMessage());
+            e.printStackTrace();
+            System.exit(1); // 捕获其他所有异常
         }
     }
 }
