@@ -32,13 +32,18 @@ public class ShellExecutor {
             // 执行shell命令
             System.out.println("正在执行命令: \n" + processedShellContent);
             
-            // 对于Windows系统，使用cmd /c执行命令
-            // 对于Linux/macOS系统，使用bash -c执行命令
             ProcessBuilder processBuilder;
-            if (System.getProperty("os.name").toLowerCase().contains("win")) {
+            String osName = System.getProperty("os.name").toLowerCase();
+
+            if (osName.contains("win")) {
+                // 对于Windows系统，直接执行命令。
+                // 注意：Windows下统计CPU和内存使用较为复杂，通常需要借助PowerShell或外部工具。
+                // 建议在shell脚本内部添加资源监控命令，或使用Windows性能监视器。
                 processBuilder = new ProcessBuilder("cmd.exe", "/c", processedShellContent);
             } else {
-                processBuilder = new ProcessBuilder("bash", "-c", processedShellContent);
+                // 对于Linux/macOS系统，使用time -v命令来获取详细的资源使用报告
+                // time -v 命令的输出会包含CPU时间、内存使用等信息，但它会将这些信息输出到stderr
+                processBuilder = new ProcessBuilder("bash", "-c", "time -v " + processedShellContent);
             }
             
             Process process = processBuilder.start();
