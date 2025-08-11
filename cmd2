@@ -1,0 +1,3 @@
+echo "this is cmd2 for test"
+
+echo DATE /tmp/out2
